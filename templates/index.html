@@ -1,78 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sachin S K | Portfolio</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sachin S K - Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <p class="tag">BCA Cloud Computing · Kristu Jayanti University</p>
-      <h1>Sachin S K</h1>
-      <p class="subtitle">
-        Building clean web apps, cloud-ready backends, and practical projects from Bengaluru.
-      </p>
-      <div class="actions">
-        <a href="#projects" class="btn primary">Projects</a>
-        <a href="#contact" class="btn ghost">Contact</a>
-      </div>
-    </div>
-  </header>
+    <header>
+        <h1>Hi, I'm Sachin S K</h1>
+        <p>BCA Cloud Computing Student | Kristu Jayanti University</p>
+    </header>
 
-  <main class="container">
-    <section id="about" class="card">
-      <h2>About Me</h2>
-      <p>
-        Undergraduate student pursuing BCA Cloud Computing at Kristu Jayanti University, Bengaluru.
-        Interested in Python, Flask, Linux environments, data literacy, and cybersecurity basics.
-      </p>
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I am a first-year BCA Cloud Computing student learning Python, cloud basics, and web development.</p>
     </section>
 
-    <section id="skills" class="card">
-      <h2>Skills & Credentials</h2>
-      <div class="chips">
-        <span>Python & Flask</span>
-        <span>HTML & CSS</span>
-        <span>SQLite</span>
-        <span>Git & GitHub</span>
-        <span>Linux / UserLAnd</span>
-        <span>IBM SkillsBuild Cybersecurity</span>
-        <span>Qlik Data Literacy</span>
-      </div>
+    <section id="contact">
+        <h2>Contact Me</h2>
+        {% if success %}
+            <p class="success-msg">Saved to database!</p>
+        {% endif %}
+        <form method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
     </section>
-
-    <section id="projects" class="card">
-      <h2>Projects</h2>
-      <div class="project">
-        <h3>Flask Portfolio & Contact App</h3>
-        <p>Personal portfolio built with Flask and SQLite, deployed publicly via GitHub and Render.</p>
-      </div>
-    </section>
-
-    <section id="contact" class="card">
-      <h2>Contact</h2>
-      {% if success %}
-        <p class="alert">Message sent successfully. Thanks for reaching out.</p>
-      {% endif %}
-      <form method="POST" action="/">
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" required />
-
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" required />
-
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="4" required></textarea>
-
-        <button type="submit" class="btn primary">Send Message</button>
-      </form>
-    </section>
-  </main>
-
-  <footer class="container footer">
-    <p>© 2026 Sachin S K</p>
-  </footer>
 </body>
 </html>
