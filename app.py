@@ -1,5 +1,6 @@
-import sqlite3
 from flask import Flask, render_template, request
+import os
+import sqlite3
 
 app = Flask(__name__)
 
@@ -17,7 +18,7 @@ def init_db():
     conn.commit()
     conn.close()
 
-# Gunicorn import cheyyumbol thanne table ready aakan
+# Gunicorn start aakumbol thanne database table create aakan
 init_db()
 
 @app.route('/', methods=['GET', 'POST'])
@@ -41,5 +42,5 @@ def home():
     return render_template('index.html', success=success)
 
 if __name__ == '__main__':
-    init_db()
-    app.run(host='127.0.0.1', port=5000, debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=False)
