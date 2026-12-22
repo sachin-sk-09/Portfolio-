@@ -1,6 +1,9 @@
 from flask import Flask, render_template, request
+import json
 import os
 import sqlite3
+import urllib.parse
+import urllib.request
 
 app = Flask(__name__)
 
@@ -18,8 +21,24 @@ def init_db():
     conn.commit()
     conn.close()
 
-# Gunicorn start aakumbol thanne database table create aakan
 init_db()
+
+def send_telegram_message(name, email, message):
+    token = os.environ.get('TELEGRAM_BOT_TOKEN')
+    chat_id = os.environ.get('TELEGRAM_CHAT_ID')
+    if not token or not chat_id:
+        return
+
+    text = f"New Portfolio Message\nName: {name}\nEmail: {email}\nMessage: {message}"
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    data = urllib.parse.urlencode({"chat_id": chat_id, "text": text}).encode("utf-8")
+
+    try:
+        req = urllib.request.Request(url, data=data, method="POST")
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            json.loads(resp.read().decode("utf-8"))
+    except Exception as e:
+        print("Telegram error:", e)
 
 @app.route('/', methods=['GET', 'POST'])
 def home():
@@ -37,6 +56,8 @@ def home():
         )
         conn.commit()
         conn.close()
+
+        send_telegram_message(name, email, message)
         success = True
 
     return render_template('index.html', success=success)
